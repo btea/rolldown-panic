@@ -1,5 +1,9 @@
-import { createApp } from 'vue'
-import './style.css'
-import App from './App.vue'
+import { helper } from './helper'
 
-createApp(App).mount('#app')
+helper()
+
+;(async () => {
+  const pages = import.meta.glob('./page.ts')
+  const page = (await pages['./page.ts']()) as { boot: () => void }
+  page.boot()
+})()
